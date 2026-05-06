@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Bill & Receipt Generator</title>
+    <style>
+       :root {
+    --primary-color: #27ae60;
+    --secondary-color: #2ecc71;
+    --accent-color: #3498db;
+    --danger-color: #e74c3c;
+    --text-dark: #2c3e50;
+    --text-light: #7f8c8d;
+    --glass-bg: rgba(255, 255, 255, 0.95);
+}
+
+body {
+    /* Grocery themed background */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-dark);
+}
+
+.container {
+    background: var(--glass-bg);
+    width: 90%;
+    max-width: 900px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    margin: 20px;
+}
+
+.header {
+    text-align: center;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.header p {
+    color: var(--text-light);
+    margin: 5px 0 0 0;
+    font-weight: bold;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+th {
+    text-align: left;
+    padding: 15px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+td {
+    background: white;
+    padding: 10px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+td:first-child {
+    border-left: 1px solid #eee;
+    border-radius: 10px 0 0 10px;
+}
+
+td:last-child {
+    border-right: 1px solid #eee;
+    border-radius: 0 10px 10px 0;
+}
+
+/* Input Fields */
+input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(39, 174, 96, 0.1);
+}
+
+input[readonly] {
+    background-color: #f9f9f9;
+    border-color: #eee;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+/* Buttons */
+.controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+}
+
+.btn-add {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-add:hover {
+    background: #219150;
+    box-shadow: 0 5px 15px rgba(33, 145, 80, 0.3);
+}
+
+.btn-download {
+    background: var(--accent-color);
+    color: white;
+}
+
+.btn-download:hover {
+    background: #2980b9;
+    box-shadow: 0 5px 15px rgba(41, 128, 185, 0.3);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-remove {
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.btn-remove:hover {
+    background: #c0392b;
+}
+
+/* Total Section */
+.total-section {
+    margin-top: 40px;
+    text-align: right;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    border-left: 5px solid var(--primary-color);
+}
+
+.total-label {
+    font-size: 1.2rem;
+    color: var(--text-light);
+}
+
+.total-amount {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    display: block;
+}
+
+/* Print Overrides */
+@media print {
+    body {
+        background: white !important;
+        padding: 0;
+    }
+    .container {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    .controls, .btn-remove, .no-print {
+        display: none !important;
+    }
+    input {
+        border: none !important;
+        padding: 5px !important;
+    }
+    .total-section {
+        border: 1px solid #eee;
+    }
+}
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="billArea">
+    <div class="header">
+        <h2>GROCERY RECEIPT</h2>
+        <p id="dateDisplay"></p>
+    </div>
+    
+    <table id="billTable">
+        <thead>
+            <tr>
+                <th>Item Description</th>
+                <th style="width: 80px;">Qty</th>
+                <th style="width: 120px;">Price (Rs)</th>
+                <th style="width: 120px;">Total (Rs)</th>
+                <th class="no-print" style="width: 40px;"></th>
+            </tr>
+        </thead>
+        <tbody id="billBody">
+            <!-- Row template -->
+        </tbody>
+    </table>
+
+    <div class="controls">
+        <button class="btn btn-add" onclick="addRow()">+ Add Item</button>
+        <button class="btn btn-download" onclick="downloadReceipt()">Download / Print Receipt</button>
+    </div>
+
+    <div class="total-section">
+        <span>Grand Total: </span>
+        <span class="total-amount">Rs. <span id="grandTotal">0.00</span></span>
+    </div>
+</div>
+
+<script>
+    // Set current date
+    document.getElementById('dateDisplay').innerText = "Date: " + new Date().toLocaleDateString();
+
+    function addRow() {
+        const tbody = document.getElementById('billBody');
+        const row = document.createElement('tr');
+
+        row.innerHTML = `
+            <td><input type="text" placeholder="Item Name" class="item-name"></td>
+            <td><input type="number" value="1" min="1" class="qty" oninput="calculateRow(this)"></td>
+            <td><input type="number" value="0" min="0" step="0.01" class="price" oninput="calculateRow(this)"></td>
+            <td><input type="number" value="0.00" class="row-total" readonly style="font-weight:bold; color:#2c3e50;"></td>
+            <td class="no-print"><button class="btn-remove" onclick="removeRow(this)">✕</button></td>
+        `;
+        
+        tbody.appendChild(row);
+    }
+
+    function calculateRow(input) {
+        const row = input.closest('tr');
+        const qty = parseFloat(row.querySelector('.qty').value) || 0;
+        const price = parseFloat(row.querySelector('.price').value) || 0;
+        const rowTotalInput = row.querySelector('.row-total');
+        
+        const total = qty * price;
+        rowTotalInput.value = total.toFixed(2);
+
+        updateGrandTotal();
+    }
+
+    function updateGrandTotal() {
+        const allRowTotals = document.querySelectorAll('.row-total');
+        let grandTotal = 0;
+
+        allRowTotals.forEach(input => {
+            grandTotal += parseFloat(input.value) || 0;
+        });
+
+        document.getElementById('grandTotal').innerText = grandTotal.toLocaleString(undefined, {minimumFractionDigits: 2});
+    }
+
+    function removeRow(btn) {
+        btn.closest('tr').remove();
+        updateGrandTotal();
+    }
+
+    function downloadReceipt() {
+        // This triggers the browser's print dialog, which allows "Save as PDF"
+        window.print();
+    }
+
+    // Initial Row
+    window.onload = addRow;
+</script>
+
+</body>
+</html>
